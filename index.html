@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>Секретное сообщение</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#030303;color:#f5e9ed;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;display:flex;align-items:center;justify-content:center;padding:24px;overflow-x:hidden}
+main{width:min(760px,100%);text-align:center}
+.terminal{text-align:left;color:#aaa;font-size:13px;line-height:1.8;margin:0 auto 22px;max-width:580px}
+.pink{color:#ff386b}.green{color:#7cff9b}
+h1{font-size:clamp(21px,5vw,34px);font-weight:500;letter-spacing:2px;color:#ff456f;margin:14px 0}
+.sub{color:#aaa;font-size:13px}
+.heart-wrap{position:relative;margin:26px auto 20px;width:min(440px,90vw);height:min(390px,80vw);display:flex;align-items:center;justify-content:center}
+.heart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ff315f;font-size:clamp(9px,1.8vw,14px);line-height:1.55;white-space:pre-wrap;text-shadow:0 0 8px #ff1744,0 0 18px #9b002b;animation:pulse 1.7s infinite ease-in-out;clip-path:path("M 220 365 C 190 335 30 230 30 125 C 30 20 165 0 220 95 C 275 0 410 20 410 125 C 410 230 250 335 220 365 Z")}
+@keyframes pulse{0%,100%{transform:scale(.97);opacity:.85}50%{transform:scale(1.03);opacity:1}}
+.message{margin:20px auto 0;max-width:560px;color:#eee;font-size:15px;line-height:1.8}
+.signature{margin-top:24px;color:#ff6687;font-size:13px}
+button{border:1px solid #ff386b;background:#a90032;color:white;padding:14px 24px;font:inherit;letter-spacing:1px;cursor:pointer;margin-top:18px}
+button:hover{background:#d00042}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="terminal">
+    <div class="pink">[system] Initializing heart.PROTOCOL_v2.0...</div>
+    <div>[status] <span class="green">READY</span></div>
+    <div style="margin-top:12px">&gt; Секретное сообщение для тебя. Открой его.</div>
+  </div>
+  <h1>♡ СЕКРЕТНОЕ СООБЩЕНИЕ ♡</h1>
+  <div class="sub">это послание создано специально для тебя</div>
+  <section class="heart-wrap" aria-label="Сердце из признаний">
+    <div class="heart" id="heart"></div>
+  </section>
+  <button id="reveal">ОТКРЫТЬ ПОСЛАНИЕ</button>
+  <p class="message hidden" id="message">Ты — особенный человек. Пусть у тебя всегда будет повод улыбаться. ❤️</p>
+  <div class="signature">[connection] <span class="green">established</span></div>
+</main>
+<script>
+const phrases = [
+ "Я тебя люблю", "I love you", "Je t’aime", "Te amo", "Ich liebe dich",
+ "Ti amo", "愛してる", "사랑해", "Я кохаю тебе", "Seni seviyorum",
+ "Eu te amo", "Kocham cię", "אני אוהב אותך", "Σ’ αγαπώ"
+];
+const heart = document.getElementById("heart");
+let text = "";
+for(let i=0;i<90;i++) text += phrases[i % phrases.length] + "  ";
+heart.textContent = text;
+document.getElementById("reveal").addEventListener("click", () => {
+ document.getElementById("message").classList.remove("hidden");
+ document.getElementById("reveal").textContent = "❤️";
+});
+</script>
+</body>
+</html>
